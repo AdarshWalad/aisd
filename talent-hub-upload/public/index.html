@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TalentHub — Campus Placement Portal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-dot"></span>
+      <h1>TalentHub</h1>
+      <span class="badge">Campus Placement Portal</span>
+    </div>
+    <div id="userBar" class="user-bar hidden">
+      <span id="userInfo"></span>
+      <button id="logoutBtn" class="btn btn-secondary">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginCard" class="card login-card">
+      <h2>Sign in to TalentHub</h2>
+      <p class="muted">Use dummy test credentials from the controlled local environment.</p>
+      <form id="loginForm">
+        <label>
+          Email
+          <input type="email" id="loginEmail" value="aarav@talenthub.edu" required />
+        </label>
+        <label>
+          Password
+          <input type="password" id="loginPassword" value="Student@123" required />
+        </label>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
+      <div class="quick-accounts">
+        <button type="button" class="chip" data-email="aarav@talenthub.edu" data-pass="Student@123">Student (Aarav)</button>
+        <button type="button" class="chip" data-email="diya@talenthub.edu" data-pass="Student@123">Student (Diya)</button>
+        <button type="button" class="chip" data-email="recruiter@talenthub.edu" data-pass="Recruiter@123">Recruiter</button>
+      </div>
+      <p id="loginError" class="error"></p>
+    </section>
+
+    <section id="dashboard" class="dashboard hidden">
+      <div class="grid">
+        <div class="card">
+          <h2>Job Openings</h2>
+          <div id="jobsList" class="list"></div>
+        </div>
+
+        <div class="card" id="createJobCard">
+          <h2>Post New Job</h2>
+          <form id="createJobForm">
+            <label>Title <input type="text" id="jobTitle" required placeholder="Cloud Engineer" /></label>
+            <label>Company <input type="text" id="jobCompany" required placeholder="SkyNet Labs" /></label>
+            <div class="row">
+              <label>Package (LPA) <input type="number" step="0.1" id="jobLpa" required value="11.5" /></label>
+              <label>Min CGPA <input type="number" step="0.1" id="jobCgpa" required value="7.5" /></label>
+            </div>
+            <div class="row">
+              <label>Allowed Branches <input type="text" id="jobBranches" required value="CSE,ISE,ECE" /></label>
+              <label>Max Backlogs <input type="number" id="jobBacklogs" required value="0" /></label>
+            </div>
+            <button type="submit" class="btn btn-primary">Create Job</button>
+          </form>
+          <p id="jobStatus" class="status"></p>
+        </div>
+
+        <div class="card">
+          <h2>Check Eligibility</h2>
+          <form id="eligibilityForm" class="row">
+            <label>Job ID <input type="number" id="eligJobId" value="1" required /></label>
+            <button type="submit" class="btn btn-primary">Check</button>
+          </form>
+          <pre id="eligibilityOutput" class="output">Select a job to verify eligibility.</pre>
+        </div>
+
+        <div class="card" id="studentSearchCard">
+          <h2>Search Students by Branch</h2>
+          <form id="searchForm" class="row">
+            <label>Branch <input type="text" id="searchBranch" value="CSE" placeholder="CSE / ECE" /></label>
+            <button type="submit" class="btn btn-primary">Search</button>
+          </form>
+          <div id="studentsOutput" class="list"></div>
+        </div>
+
+        <div class="card full-width">
+          <h2>Offer Letters</h2>
+          <div id="offersList" class="list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

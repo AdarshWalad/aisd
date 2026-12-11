@@ -1,0 +1,25 @@
+{
+  "name": "talent-hub",
+  "version": "1.0.0",
+  "description": "TalentHub campus placement and recruitment portal (Node.js / Express / SQLite)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test tests/functional.test.js",
+    "test:all": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "talenthub",
+    "nodejs",
+    "express",
+    "placement",
+    "security-review"
+  ],
+  "author": "Student",
+  "license": "MIT",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
